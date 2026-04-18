@@ -1,0 +1,1780 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Eldib</title>
+
+    <style>
+      :root {
+        --color-background-primary: #1e1e1e;
+        --color-background-secondary: #2a2a2a;
+        --color-background-tertiary: #333;
+
+        --color-text-primary: #ffffff;
+        --color-text-secondary: #b3b3b3;
+        --color-text-tertiary: #8a8a8a;
+
+        --color-border-tertiary: #3a3a3a;
+        --color-border-secondary: #444;
+
+        --color-background-success: #1b5e20;
+        --color-text-success: #81c784;
+
+        --color-background-warning: #3e2723;
+        --color-text-warning: #ffb74d;
+
+        --color-background-danger: #3b0d0d;
+        --color-text-danger: #ef5350;
+
+        --color-background-info: #0d2b3b;
+        --color-text-info: #4fc3f7;
+      }
+      body {
+        background: #121212;
+        color: var(--color-text-primary);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      .hdr {
+        padding: 1.25rem 1.5rem 1rem;
+        border-bottom: 0.5px solid var(--color-border-tertiary);
+      }
+      .hdr h1 {
+        font-size: 17px;
+        font-weight: 500;
+        color: var(--color-text-primary);
+      }
+      .hdr p {
+        font-size: 13px;
+        color: var(--color-text-secondary);
+        margin-top: 3px;
+      }
+      .badge-row {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-top: 8px;
+      }
+      .badge {
+        font-size: 11px;
+        padding: 2px 9px;
+        border-radius: 12px;
+        font-weight: 500;
+      }
+      .b-inc {
+        background: var(--color-background-success);
+        color: var(--color-text-success);
+      }
+      .b-rec {
+        background: var(--color-background-info);
+        color: var(--color-text-info);
+      }
+      .b-warn {
+        background: var(--color-background-warning);
+        color: var(--color-text-warning);
+      }
+      .tabs {
+        display: flex;
+        gap: 3px;
+        padding: 10px 1.5rem 0;
+        border-bottom: 0.5px solid var(--color-border-tertiary);
+        flex-wrap: wrap;
+      }
+      .tab {
+        font-size: 11px;
+        padding: 5px 11px;
+        border-radius: 6px 6px 0 0;
+        cursor: pointer;
+        border: 0.5px solid transparent;
+        color: var(--color-text-secondary);
+        background: transparent;
+        white-space: nowrap;
+        border-bottom: none;
+      }
+      .tab.active {
+        background: var(--color-background-primary);
+        border-color: var(--color-border-tertiary);
+        border-bottom-color: var(--color-background-primary);
+        color: var(--color-text-primary);
+        font-weight: 500;
+        margin-bottom: -1px;
+      }
+      .tab:hover:not(.active) {
+        background: var(--color-background-secondary);
+      }
+      .body {
+        padding: 1.25rem 1.5rem 1.5rem;
+      }
+      .section {
+        margin-bottom: 1.5rem;
+      }
+      .sec-title {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--color-text-tertiary);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 8px;
+        padding-bottom: 5px;
+        border-bottom: 0.5px solid var(--color-border-tertiary);
+      }
+      .row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        padding: 8px 0;
+        border-bottom: 0.5px solid var(--color-border-tertiary);
+        gap: 12px;
+      }
+      .row:last-child {
+        border-bottom: none;
+      }
+      .rl {
+        flex: 1;
+      }
+      .rn {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--color-text-primary);
+      }
+      .rd {
+        font-size: 12px;
+        color: var(--color-text-secondary);
+        margin-top: 2px;
+        line-height: 1.5;
+      }
+      .rp {
+        font-size: 11px;
+        font-family: var(--font-mono);
+        color: var(--color-text-tertiary);
+        margin-top: 3px;
+      }
+      .rv {
+        font-size: 12px;
+        font-weight: 500;
+        padding: 3px 9px;
+        border-radius: 12px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+      .v-en {
+        background: var(--color-background-success);
+        color: var(--color-text-success);
+      }
+      .v-bl {
+        background: var(--color-background-danger);
+        color: var(--color-text-danger);
+      }
+      .v-wa {
+        background: var(--color-background-warning);
+        color: var(--color-text-warning);
+      }
+      .v-in {
+        background: var(--color-background-info);
+        color: var(--color-text-info);
+      }
+      .v-ne {
+        background: var(--color-background-secondary);
+        color: var(--color-text-primary);
+        border: 0.5px solid var(--color-border-tertiary);
+      }
+      .callout {
+        padding: 10px 12px;
+        border-radius: 8px;
+        font-size: 12px;
+        line-height: 1.6;
+        margin-bottom: 12px;
+      }
+      .c-info {
+        background: var(--color-background-info);
+        color: var(--color-text-secondary);
+      }
+      .c-warn {
+        background: var(--color-background-warning);
+        color: var(--color-text-secondary);
+      }
+      .c-ok {
+        background: var(--color-background-success);
+        color: var(--color-text-secondary);
+      }
+      .c-err {
+        background: var(--color-background-danger);
+        color: var(--color-text-secondary);
+      }
+      .callout strong {
+        color: var(--color-text-primary);
+        font-weight: 500;
+      }
+      .asr-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: 4px;
+      }
+      .asr-card {
+        border: 0.5px solid var(--color-border-tertiary);
+        border-radius: 8px;
+        padding: 9px 11px;
+        background: var(--color-background-primary);
+      }
+      .asr-name {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--color-text-primary);
+        margin-bottom: 3px;
+      }
+      .asr-desc {
+        font-size: 11px;
+        color: var(--color-text-secondary);
+        line-height: 1.4;
+        margin-bottom: 5px;
+      }
+      .asr-mode {
+        font-size: 10px;
+        padding: 2px 7px;
+        border-radius: 8px;
+        font-weight: 500;
+        display: inline-block;
+      }
+      .m-block {
+        background: var(--color-background-danger);
+        color: var(--color-text-danger);
+      }
+      .m-audit {
+        background: var(--color-background-warning);
+        color: var(--color-text-warning);
+      }
+      .rec-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .rec-card {
+        border: 0.5px solid var(--color-border-tertiary);
+        border-radius: 10px;
+        overflow: hidden;
+        background: var(--color-background-primary);
+      }
+      .rec-card.priority {
+        border-color: var(--color-border-info);
+        border-width: 1.5px;
+      }
+      .rc-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 11px 14px;
+        cursor: pointer;
+      }
+      .rc-head:hover {
+        background: var(--color-background-secondary);
+      }
+      .rc-pri {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+      .pri-high {
+        background: #e24b4a;
+      }
+      .pri-med {
+        background: #ef9f27;
+      }
+      .pri-low {
+        background: #1d9e75;
+      }
+      .rc-title {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--color-text-primary);
+        flex: 1;
+      }
+      .rc-tag {
+        font-size: 11px;
+        padding: 2px 8px;
+        border-radius: 10px;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+      .rc-chevron {
+        font-size: 11px;
+        color: var(--color-text-tertiary);
+        transition: transform 0.2s;
+      }
+      .rec-card.open .rc-chevron {
+        transform: rotate(180deg);
+      }
+      .rc-body {
+        display: none;
+        border-top: 0.5px solid var(--color-border-tertiary);
+        padding: 12px 14px;
+      }
+      .rec-card.open .rc-body {
+        display: block;
+      }
+      .score-bar-wrap {
+        margin: 12px 0 6px;
+      }
+      .score-label {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: var(--color-text-secondary);
+        margin-bottom: 4px;
+      }
+      .score-bar {
+        height: 6px;
+        border-radius: 3px;
+        background: var(--color-background-secondary);
+      }
+      .score-fill {
+        height: 6px;
+        border-radius: 3px;
+      }
+      .soc-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .soc-card {
+        border: 0.5px solid var(--color-border-tertiary);
+        border-radius: 8px;
+        padding: 10px 12px;
+      }
+      .soc-title {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--color-text-primary);
+        margin-bottom: 5px;
+      }
+      .soc-row {
+        font-size: 11px;
+        color: var(--color-text-secondary);
+        padding: 3px 0;
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+        border-bottom: 0.5px solid var(--color-border-tertiary);
+      }
+      .soc-row:last-child {
+        border-bottom: none;
+      }
+      .dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        margin-top: 4px;
+      }
+      .dot-r {
+        background: #e24b4a;
+      }
+      .dot-a {
+        background: #ef9f27;
+      }
+      .dot-g {
+        background: #1d9e75;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="hdr">
+      <h1>
+        Eldib & Co — Defender for Business + full security recommendations
+      </h1>
+      <p>
+        Microsoft 365 Business Premium · Defender for Business · Defender for
+        Office 365 Plan 1
+      </p>
+      <div class="badge-row">
+        <span class="badge b-inc">Included in BP</span>
+        <span class="badge b-rec">Recommended add-on</span>
+        <span class="badge b-warn">Requires action</span>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="T('ngp', this)">Antivirus</button>
+      <button class="tab" onclick="T('asr', this)">ASR rules</button>
+      <button class="tab" onclick="T('fw', this)">Firewall</button>
+      <button class="tab" onclick="T('edr', this)">EDR + CFA</button>
+      <button class="tab" onclick="T('email', this)">Email security</button>
+      <button class="tab" onclick="T('rec', this)">Recommendations</button>
+      <button class="tab" onclick="T('soc', this)">SOC monitoring</button>
+    </div>
+
+    <div class="body">
+      <div id="tab-ngp">
+        <div class="callout c-info">
+          <strong>Path:</strong> security.microsoft.com → Endpoints →
+          Configuration management → Endpoint security policies → Antivirus →
+          Create policy → Windows 10/11 → Microsoft Defender Antivirus
+        </div>
+        <div class="section">
+          <div class="sec-title">Cloud protection</div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Cloud-delivered protection</div>
+              <div class="rd">
+                Enables real-time cloud lookup for unknown files — most
+                important single setting
+              </div>
+            </div>
+            <span class="rv v-en">Enabled</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Cloud-delivered protection level</div>
+              <div class="rd">
+                High+ means more aggressive cloud blocking — rare false
+                positives but best protection
+              </div>
+            </div>
+            <span class="rv v-ne">High</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Extended cloud check timeout</div>
+              <div class="rd">
+                Extra seconds to wait for cloud verdict on suspicious file
+                before allowing
+              </div>
+            </div>
+            <span class="rv v-ne">50 seconds</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Submit samples consent</div>
+              <div class="rd">
+                Auto-send safe samples to Microsoft for analysis
+              </div>
+            </div>
+            <span class="rv v-ne">Send safe samples automatically</span>
+          </div>
+        </div>
+        <div class="section">
+          <div class="sec-title">Real-time protection</div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Turn on real-time protection</div>
+            </div>
+            <span class="rv v-en">Enabled</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Enable behavior monitoring</div>
+              <div class="rd">
+                Watches process behavior patterns — catches fileless malware
+                that has no file to scan
+              </div>
+            </div>
+            <span class="rv v-en">Enabled</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Turn on network protection</div>
+              <div class="rd">
+                Blocks connections to known malicious IPs and domains at the
+                network driver level
+              </div>
+            </div>
+            <span class="rv v-ne">Block mode</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Block at first sight</div>
+              <div class="rd">
+                Immediately block unknown files while cloud scan completes (max
+                50 seconds)
+              </div>
+            </div>
+            <span class="rv v-en">Enabled</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Scan all downloaded files and attachments</div>
+            </div>
+            <span class="rv v-en">Enabled</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Monitor file and program activity</div>
+            </div>
+            <span class="rv v-en">Monitor all files</span>
+          </div>
+        </div>
+        <div class="section">
+          <div class="sec-title">Potentially unwanted applications (PUA)</div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">PUA protection</div>
+              <div class="rd">
+                Blocks adware, browser hijackers, bundled software, and crypto
+                miners
+              </div>
+            </div>
+            <span class="rv v-bl">Block</span>
+          </div>
+        </div>
+        <div class="section">
+          <div class="sec-title">Scan configuration</div>
+          <div class="row">
+            <div class="rl"><div class="rn">Scheduled scan type</div></div>
+            <span class="rv v-ne">Quick scan</span>
+          </div>
+          <div class="row">
+            <div class="rl"><div class="rn">Scheduled scan day</div></div>
+            <span class="rv v-ne">Every day</span>
+          </div>
+          <div class="row">
+            <div class="rl"><div class="rn">Scheduled scan time</div></div>
+            <span class="rv v-ne">2:00 AM</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Scan removable drives during full scan</div>
+            </div>
+            <span class="rv v-en">Enabled</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Scan email</div>
+              <div class="rd">
+                Scans email database files (.pst, .dbx, .eml) for embedded
+                malware
+              </div>
+            </div>
+            <span class="rv v-en">Enabled</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Security intelligence update interval</div>
+              <div class="rd">How often to check for definition updates</div>
+            </div>
+            <span class="rv v-ne">Every 4 hours</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-asr" style="display: none">
+        <div class="callout c-warn">
+          <strong>Deploy ASR in Audit mode first for 2 weeks.</strong> Monitor
+          alerts in security.microsoft.com → Reports → Attack surface reduction
+          rules. Switch rules to Block mode one by one after confirming no false
+          positives. One wrong Block rule can stop Office or your LOB apps from
+          working.
+        </div>
+        <div class="section">
+          <div class="sec-title">
+            Critical rules — Block immediately (very low false positive risk)
+          </div>
+          <div class="asr-grid">
+            <div class="asr-card">
+              <div class="asr-name">Block credential stealing from LSASS</div>
+              <div class="asr-desc">
+                Blocks tools like Mimikatz from dumping Windows credentials from
+                memory
+              </div>
+              <span class="asr-mode m-block">Block</span>
+            </div>
+            <div class="asr-card">
+              <div class="asr-name">Block executable content from email</div>
+              <div class="asr-desc">
+                Blocks .exe, .js, .vbs attachments from running when opened from
+                Outlook or webmail
+              </div>
+              <span class="asr-mode m-block">Block</span>
+            </div>
+            <div class="asr-card">
+              <div class="asr-name">Block untrusted USB executables</div>
+              <div class="asr-desc">
+                Blocks executable files from running directly off USB drives
+              </div>
+              <span class="asr-mode m-block">Block</span>
+            </div>
+            <div class="asr-card">
+              <div class="asr-name">Block persistence through WMI</div>
+              <div class="asr-desc">
+                Blocks malware from using WMI subscriptions to survive reboots
+              </div>
+              <span class="asr-mode m-block">Block</span>
+            </div>
+          </div>
+        </div>
+        <div class="section">
+          <div class="sec-title">
+            Office macro rules — Audit first, then Block
+          </div>
+          <div class="asr-grid">
+            <div class="asr-card">
+              <div class="asr-name">
+                Block Office apps creating child processes
+              </div>
+              <div class="asr-desc">
+                Prevents Word/Excel macros from spawning cmd.exe, PowerShell,
+                etc.
+              </div>
+              <span class="asr-mode m-audit">Audit → Block</span>
+            </div>
+            <div class="asr-card">
+              <div class="asr-name">
+                Block Office from creating executable content
+              </div>
+              <div class="asr-desc">
+                Prevents macros from dropping .exe or .dll files to disk
+              </div>
+              <span class="asr-mode m-audit">Audit → Block</span>
+            </div>
+            <div class="asr-card">
+              <div class="asr-name">
+                Block Win32 API calls from Office macros
+              </div>
+              <div class="asr-desc">
+                Blocks advanced macro attacks that call Windows APIs directly
+              </div>
+              <span class="asr-mode m-audit">Audit → Block</span>
+            </div>
+            <div class="asr-card">
+              <div class="asr-name">
+                Block Office from injecting into other processes
+              </div>
+              <div class="asr-desc">
+                Prevents macro code injection into running processes like
+                explorer.exe
+              </div>
+              <span class="asr-mode m-audit">Audit → Block</span>
+            </div>
+          </div>
+        </div>
+        <div class="section">
+          <div class="sec-title">Script & web rules — Audit first</div>
+          <div class="asr-grid">
+            <div class="asr-card">
+              <div class="asr-name">Block obfuscated script execution</div>
+              <div class="asr-desc">
+                Blocks encoded/obfuscated PowerShell and JS — common in malware
+                loaders
+              </div>
+              <span class="asr-mode m-audit">Audit → Block</span>
+            </div>
+            <div class="asr-card">
+              <div class="asr-name">
+                Block JS/VBS launching downloaded executables
+              </div>
+              <div class="asr-desc">
+                Blocks drive-by download scripts that try to run files they
+                download
+              </div>
+              <span class="asr-mode m-block">Block</span>
+            </div>
+            <div class="asr-card">
+              <div class="asr-name">Block PSExec and WMI process creation</div>
+              <div class="asr-desc">
+                Blocks lateral movement tools commonly used in ransomware
+                attacks
+              </div>
+              <span class="asr-mode m-audit">Audit → Block</span>
+            </div>
+            <div class="asr-card">
+              <div class="asr-name">
+                Block abuse of exploited vulnerable signed drivers
+              </div>
+              <div class="asr-desc">
+                Blocks known vulnerable drivers used in BYOVD attacks
+              </div>
+              <span class="asr-mode m-block">Block</span>
+            </div>
+          </div>
+        </div>
+        <div class="callout c-ok" style="margin-top: 4px">
+          <strong>Path:</strong> Intune → Endpoint security → Attack surface
+          reduction → Create policy → Windows 10/11 → Attack surface reduction
+          rules. Or: security.microsoft.com → Configuration management →
+          Endpoint security policies.
+        </div>
+      </div>
+
+      <div id="tab-fw" style="display: none">
+        <div class="callout c-info">
+          <strong>Path:</strong> Intune → Endpoint security → Firewall → Create
+          policy → Windows 10/11 → Microsoft Defender Firewall
+        </div>
+        <div class="section">
+          <div class="sec-title">Domain profile (corporate network)</div>
+          <div class="row">
+            <div class="rl"><div class="rn">Firewall enabled</div></div>
+            <span class="rv v-en">Enabled</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Inbound connections</div>
+              <div class="rd">
+                Block all unsolicited inbound connections unless explicitly
+                allowed by a rule
+              </div>
+            </div>
+            <span class="rv v-bl">Block (default)</span>
+          </div>
+          <div class="row">
+            <div class="rl"><div class="rn">Outbound connections</div></div>
+            <span class="rv v-en">Allow (default)</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Stealth mode</div>
+              <div class="rd">
+                Device does not respond to unsolicited network discovery probes
+              </div>
+            </div>
+            <span class="rv v-en">Enabled</span>
+          </div>
+        </div>
+        <div class="section">
+          <div class="sec-title">Private profile (home network)</div>
+          <div class="row">
+            <div class="rl"><div class="rn">Firewall enabled</div></div>
+            <span class="rv v-en">Enabled</span>
+          </div>
+          <div class="row">
+            <div class="rl"><div class="rn">Inbound connections</div></div>
+            <span class="rv v-bl">Block (default)</span>
+          </div>
+          <div class="row">
+            <div class="rl"><div class="rn">Outbound connections</div></div>
+            <span class="rv v-en">Allow (default)</span>
+          </div>
+        </div>
+        <div class="section">
+          <div class="sec-title">
+            Public profile (café / airport / hotel Wi-Fi)
+          </div>
+          <div class="row">
+            <div class="rl"><div class="rn">Firewall enabled</div></div>
+            <span class="rv v-en">Enabled</span>
+          </div>
+          <div class="row">
+            <div class="rl"><div class="rn">Inbound connections</div></div>
+            <span class="rv v-bl">Block (default)</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Unicast response to multicast</div>
+              <div class="rd">
+                Block the device from responding to multicast probes on
+                untrusted networks
+              </div>
+            </div>
+            <span class="rv v-bl">Block</span>
+          </div>
+        </div>
+        <div class="section">
+          <div class="sec-title">
+            Web content filtering (Defender for Business)
+          </div>
+          <div class="callout c-info" style="margin-bottom: 8px">
+            <strong>Path:</strong> security.microsoft.com → Settings → Endpoints
+            → Web content filtering → Add policy
+          </div>
+          <div class="row">
+            <div class="rl"><div class="rn">Adult content</div></div>
+            <span class="rv v-bl">Block</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">High bandwidth (streaming, P2P)</div>
+            </div>
+            <span class="rv v-wa">Audit</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Legal liability (hacking, illegal software)</div>
+            </div>
+            <span class="rv v-bl">Block</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Malware distribution sites</div>
+            </div>
+            <span class="rv v-bl">Block</span>
+          </div>
+          <div class="row">
+            <div class="rl"><div class="rn">Phishing sites</div></div>
+            <span class="rv v-bl">Block</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Proxy and VPN bypass services</div>
+              <div class="rd">
+                Blocks sites used to bypass company web filtering itself
+              </div>
+            </div>
+            <span class="rv v-bl">Block</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-edr" style="display: none">
+        <div class="section">
+          <div class="sec-title">Endpoint Detection & Response (EDR)</div>
+          <div class="callout c-info" style="margin-bottom: 8px">
+            <strong>Path:</strong> Intune → Endpoint security → Endpoint
+            detection and response → Create policy → Windows 10/11
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">
+                Microsoft Defender for Endpoint client configuration package
+                type
+              </div>
+              <div class="rd">
+                Onboard devices to Defender for Business for EDR telemetry and
+                incident management
+              </div>
+            </div>
+            <span class="rv v-ne">Onboard</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Sample sharing for all files</div>
+              <div class="rd">
+                Sends suspicious file samples to Microsoft for deep analysis
+              </div>
+            </div>
+            <span class="rv v-en">Enabled</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Expedite telemetry reporting frequency</div>
+              <div class="rd">
+                Sends security signals more frequently — faster detection in the
+                portal
+              </div>
+            </div>
+            <span class="rv v-en">Enabled</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Auto-investigation and remediation</div>
+              <div class="rd">
+                Automatically investigate alerts and remediate threats without
+                manual IT action
+              </div>
+              <div class="rp">
+                security.microsoft.com → Settings → Endpoints → Automation
+                levels
+              </div>
+            </div>
+            <span class="rv v-ne">Full auto-remediation</span>
+          </div>
+        </div>
+        <div class="section">
+          <div class="sec-title">
+            Controlled Folder Access (CFA) — anti-ransomware
+          </div>
+          <div class="callout c-warn" style="margin-bottom: 8px">
+            <strong>CFA is your most important ransomware defense.</strong> It
+            creates a protected zone around key folders. Ransomware trying to
+            encrypt files in those folders gets blocked before it can do damage.
+            Deploy in Audit mode first — Office apps need to be whitelisted.
+          </div>
+          <div class="callout c-info">
+            <strong>Path:</strong> Intune → Endpoint security → Attack surface
+            reduction → Create policy → Windows 10/11 → Exploit protection
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Enable controlled folder access</div>
+            </div>
+            <span class="rv v-ne">Audit mode → Block mode</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Protected folders (default)</div>
+              <div class="rd">
+                Documents, Pictures, Videos, Music, Desktop, Favorites — all
+                protected by default
+              </div>
+            </div>
+            <span class="rv v-en">All defaults</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Additional protected folders to add</div>
+              <div class="rd">
+                Add your company-specific sensitive folder paths
+              </div>
+            </div>
+            <span class="rv v-ne">C:\EldibData\, custom paths</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Allowed apps (whitelist)</div>
+              <div class="rd">
+                Add apps that legitimately write to protected folders — Word,
+                Excel, Acrobat, your LOB apps
+              </div>
+            </div>
+            <span class="rv v-ne">Office apps + Acrobat</span>
+          </div>
+        </div>
+        <div class="section">
+          <div class="sec-title">Vulnerability management</div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Threat and vulnerability management</div>
+              <div class="rd">
+                Defender for Business shows you a list of vulnerabilities ranked
+                by risk across all enrolled devices
+              </div>
+              <div class="rp">
+                security.microsoft.com → Vulnerability management →
+                Recommendations
+              </div>
+            </div>
+            <span class="rv v-in">Review weekly</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Security recommendations</div>
+              <div class="rd">
+                Shows misconfiguration issues — missing patches, weak settings,
+                risky software
+              </div>
+            </div>
+            <span class="rv v-in">Review weekly</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-email" style="display: none">
+        <div class="callout c-ok">
+          <strong
+            >Defender for Office 365 Plan 1 is included in M365 Business
+            Premium.</strong
+          >
+          It protects Exchange Online, SharePoint, OneDrive, and Teams.
+          Configure all policies below in the Microsoft Defender portal.
+        </div>
+        <div class="callout c-info">
+          <strong>Path:</strong> security.microsoft.com → Email & collaboration
+          → Policies & rules → Threat policies
+        </div>
+        <div class="section">
+          <div class="sec-title">Anti-phishing policy</div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Phishing email threshold</div>
+              <div class="rd">
+                Higher = more aggressive detection. Level 3 catches most
+                phishing with low false positives.
+              </div>
+            </div>
+            <span class="rv v-ne">3 - More aggressive</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Enable impersonation protection (users)</div>
+              <div class="rd">
+                Protect specific high-value users (CEO, CFO, IT admin) from
+                being impersonated in emails
+              </div>
+            </div>
+            <span class="rv v-en">Add C-level + IT users</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Enable impersonation protection (domains)</div>
+              <div class="rd">
+                Protect your own domain and key partner domains from look-alike
+                spoofing (e.g. eld1b.com)
+              </div>
+            </div>
+            <span class="rv v-en">eldib.com + partners</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Enable mailbox intelligence</div>
+              <div class="rd">
+                Uses AI to learn each user's typical communication patterns —
+                flags unusual sender behavior
+              </div>
+            </div>
+            <span class="rv v-en">Enabled</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">If impersonation detected</div>
+            </div>
+            <span class="rv v-ne">Quarantine</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Enable spoof intelligence</div>
+              <div class="rd">
+                Detects external senders who spoof your domain
+              </div>
+            </div>
+            <span class="rv v-en">Enabled</span>
+          </div>
+        </div>
+        <div class="section">
+          <div class="sec-title">Safe Attachments policy</div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Safe Attachments unknown malware response</div>
+              <div class="rd">
+                Detonates attachments in a cloud sandbox before delivering to
+                user's mailbox
+              </div>
+            </div>
+            <span class="rv v-bl">Block</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Enable redirect on detection</div>
+              <div class="rd">
+                Send blocked attachments to a security admin mailbox for review
+              </div>
+            </div>
+            <span class="rv v-en">Enabled → IT mailbox</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">
+                Safe Attachments for SharePoint, OneDrive, Teams
+              </div>
+              <div class="rd">
+                Scans files uploaded to SharePoint/OneDrive/Teams — not just
+                email
+              </div>
+            </div>
+            <span class="rv v-en">Enabled</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Safe Documents</div>
+              <div class="rd">
+                Opens Office docs in Protected View and scans before allowing
+                full editing
+              </div>
+            </div>
+            <span class="rv v-en">Enabled</span>
+          </div>
+        </div>
+        <div class="section">
+          <div class="sec-title">Safe Links policy</div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Safe Links for email</div>
+              <div class="rd">
+                Rewrites and scans all URLs in emails at click-time — even if
+                the link was safe when sent
+              </div>
+            </div>
+            <span class="rv v-en">Enabled</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Safe Links for Office apps</div>
+              <div class="rd">
+                Covers URLs clicked in Word, Excel, PowerPoint, Teams
+              </div>
+            </div>
+            <span class="rv v-en">Enabled</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Do not track when users click safe links</div>
+            </div>
+            <span class="rv v-bl">Off (track clicks)</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">
+                Do not allow users to click through to original URL
+              </div>
+              <div class="rd">
+                If a link is flagged as malicious, user cannot bypass the
+                warning
+              </div>
+            </div>
+            <span class="rv v-en">Enabled</span>
+          </div>
+        </div>
+        <div class="section">
+          <div class="sec-title">Anti-spam policy</div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Bulk complaint level (BCL) threshold</div>
+              <div class="rd">
+                Lower = more aggressive bulk mail filtering. 5 is balanced.
+              </div>
+            </div>
+            <span class="rv v-ne">5</span>
+          </div>
+          <div class="row">
+            <div class="rl"><div class="rn">Spam action</div></div>
+            <span class="rv v-ne">Move to Junk folder</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">High confidence spam action</div>
+            </div>
+            <span class="rv v-ne">Quarantine</span>
+          </div>
+          <div class="row">
+            <div class="rl"><div class="rn">Phishing action</div></div>
+            <span class="rv v-ne">Quarantine</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Enable zero-hour auto purge (ZAP)</div>
+              <div class="rd">
+                Retroactively removes malicious emails from mailboxes after
+                they're delivered — critical
+              </div>
+            </div>
+            <span class="rv v-en">Enabled</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-rec" style="display: none">
+        <div class="rec-grid">
+          <div class="rec-card priority open" onclick="toggleRec(this)">
+            <div class="rc-head">
+              <div class="rc-pri pri-high"></div>
+              <span class="rc-title"
+                >Microsoft Purview DLP — prevent data exfiltration</span
+              ><span class="rc-tag b-inc">Included</span
+              ><span class="rc-chevron">▾</span>
+            </div>
+            <div class="rc-body">
+              <div class="callout c-ok" style="margin-bottom: 8px">
+                M365 Business Premium includes Microsoft Purview compliance. DLP
+                policies detect and block sharing of sensitive data like
+                national IDs, credit card numbers, financial data via email,
+                Teams, SharePoint.
+              </div>
+              <div class="row">
+                <div class="rl">
+                  <div class="rn">
+                    Create DLP policy for Egypt NID / financial data
+                  </div>
+                  <div class="rd">
+                    Detect Egyptian National ID patterns in emails and
+                    SharePoint — warn or block sending externally
+                  </div>
+                  <div class="rp">
+                    compliance.microsoft.com → Data loss prevention → Policies →
+                    Create
+                  </div>
+                </div>
+                <span class="rv v-wa">Configure</span>
+              </div>
+              <div class="row">
+                <div class="rl">
+                  <div class="rn">
+                    Block external sharing of sensitive content
+                  </div>
+                  <div class="rd">
+                    Policy action: Block sharing outside your tenant for
+                    high-confidence sensitive data
+                  </div>
+                </div>
+                <span class="rv v-bl">Block + notify user</span>
+              </div>
+              <button
+                style="margin-top: 10px; font-size: 12px"
+                onclick="
+                  sendPrompt(
+                    'Help me configure a Microsoft Purview DLP policy for Eldib & Co ↗',
+                  )
+                "
+              >
+                Configure DLP policy ↗
+              </button>
+            </div>
+          </div>
+
+          <div class="rec-card" onclick="toggleRec(this)">
+            <div class="rc-head">
+              <div class="rc-pri pri-high"></div>
+              <span class="rc-title"
+                >Entra ID LAPS — local admin password management</span
+              ><span class="rc-tag b-inc">Included</span
+              ><span class="rc-chevron">▾</span>
+            </div>
+            <div class="rc-body">
+              <div class="callout c-warn" style="margin-bottom: 8px">
+                Without LAPS, every laptop likely has the same local admin
+                password. If one device is compromised, the attacker can use
+                that password on all devices (Pass-the-Hash lateral movement).
+              </div>
+              <div class="row">
+                <div class="rl">
+                  <div class="rn">Enable Entra ID LAPS</div>
+                  <div class="rd">
+                    Automatically rotates the local administrator password on
+                    each device and stores it encrypted in Entra ID. IT can
+                    retrieve per-device passwords when needed.
+                  </div>
+                  <div class="rp">
+                    Intune → Endpoint security → Account protection → Create
+                    policy → Local admin password solution
+                  </div>
+                </div>
+                <span class="rv v-en">Enable</span>
+              </div>
+              <div class="row">
+                <div class="rl"><div class="rn">Password age (days)</div></div>
+                <span class="rv v-ne">30 days</span>
+              </div>
+              <div class="row">
+                <div class="rl"><div class="rn">Password complexity</div></div>
+                <span class="rv v-ne"
+                  >Large letters + small + numbers + specials</span
+                >
+              </div>
+              <button
+                style="margin-top: 10px; font-size: 12px"
+                onclick="
+                  sendPrompt(
+                    'How do I configure Entra ID LAPS for Eldib & Co laptops? ↗',
+                  )
+                "
+              >
+                Configure LAPS ↗
+              </button>
+            </div>
+          </div>
+
+          <div class="rec-card" onclick="toggleRec(this)">
+            <div class="rc-head">
+              <div class="rc-pri pri-high"></div>
+              <span class="rc-title"
+                >Self-Service Password Reset (SSPR) with MFA</span
+              ><span class="rc-tag b-inc">Included</span
+              ><span class="rc-chevron">▾</span>
+            </div>
+            <div class="rc-body">
+              <div class="callout c-ok" style="margin-bottom: 8px">
+                Reduces helpdesk calls for password resets. Users reset their
+                own password after verifying identity via MFA app. Without SSPR,
+                every forgotten password requires IT intervention.
+              </div>
+              <div class="row">
+                <div class="rl">
+                  <div class="rn">Enable SSPR</div>
+                  <div class="rd">
+                    Entra ID → Password reset → Properties → Selected or All
+                    users
+                  </div>
+                </div>
+                <span class="rv v-en">All users</span>
+              </div>
+              <div class="row">
+                <div class="rl">
+                  <div class="rn">Authentication methods required</div>
+                </div>
+                <span class="rv v-ne"
+                  >2 methods (Authenticator app + email)</span
+                >
+              </div>
+              <div class="row">
+                <div class="rl">
+                  <div class="rn">Password writeback</div>
+                  <div class="rd">
+                    Not needed — you have cloud-only identities with Entra ID
+                    join (no on-premises AD)
+                  </div>
+                </div>
+                <span class="rv v-ne">N/A (cloud-only)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="rec-card" onclick="toggleRec(this)">
+            <div class="rc-head">
+              <div class="rc-pri pri-med"></div>
+              <span class="rc-title">Entra ID Password Protection</span
+              ><span class="rc-tag b-inc">Included</span
+              ><span class="rc-chevron">▾</span>
+            </div>
+            <div class="rc-body">
+              <div class="callout c-info" style="margin-bottom: 8px">
+                Blocks weak and commonly used passwords at the identity level —
+                prevents users from setting passwords like "Password123",
+                "Eldib2024", or any password from Microsoft's 1-billion-entry
+                banned list.
+              </div>
+              <div class="row">
+                <div class="rl">
+                  <div class="rn">Custom banned password list</div>
+                  <div class="rd">
+                    Add company-specific terms: Eldib, company name
+                    abbreviations, product names, city names
+                  </div>
+                  <div class="rp">
+                    Entra ID → Security → Authentication methods → Password
+                    protection
+                  </div>
+                </div>
+                <span class="rv v-en">Add company terms</span>
+              </div>
+              <div class="row">
+                <div class="rl">
+                  <div class="rn">Lockout threshold</div>
+                  <div class="rd">
+                    Account locked after N failed sign-in attempts
+                  </div>
+                </div>
+                <span class="rv v-ne">10 attempts</span>
+              </div>
+              <div class="row">
+                <div class="rl">
+                  <div class="rn">Lockout duration (seconds)</div>
+                </div>
+                <span class="rv v-ne">120 seconds</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="rec-card" onclick="toggleRec(this)">
+            <div class="rc-head">
+              <div class="rc-pri pri-med"></div>
+              <span class="rc-title">SharePoint external sharing lockdown</span
+              ><span class="rc-tag b-inc">Included</span
+              ><span class="rc-chevron">▾</span>
+            </div>
+            <div class="rc-body">
+              <div class="callout c-warn" style="margin-bottom: 8px">
+                By default, SharePoint allows users to share files with anyone
+                via a link — no sign-in required. This is the easiest way for
+                data to leave your org.
+              </div>
+              <div class="row">
+                <div class="rl">
+                  <div class="rn">SharePoint external sharing level</div>
+                  <div class="rd">
+                    Restrict to existing guests only, or new and existing guests
+                    requiring sign-in
+                  </div>
+                  <div class="rp">
+                    SharePoint Admin Center → Policies → Sharing
+                  </div>
+                </div>
+                <span class="rv v-ne"
+                  >New and existing guests (sign-in required)</span
+                >
+              </div>
+              <div class="row">
+                <div class="rl">
+                  <div class="rn">Default link type</div>
+                  <div class="rd">
+                    Change default share link from "Anyone with the link" to
+                    "People in your org"
+                  </div>
+                </div>
+                <span class="rv v-ne">Only people in your org</span>
+              </div>
+              <div class="row">
+                <div class="rl">
+                  <div class="rn">OneDrive external sharing</div>
+                </div>
+                <span class="rv v-ne"
+                  >Same as SharePoint or more restrictive</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="rec-card" onclick="toggleRec(this)">
+            <div class="rc-head">
+              <div class="rc-pri pri-med"></div>
+              <span class="rc-title"
+                >Microsoft Secure Score — ongoing target</span
+              ><span class="rc-tag b-inc">Included</span
+              ><span class="rc-chevron">▾</span>
+            </div>
+            <div class="rc-body">
+              <div class="callout c-info" style="margin-bottom: 8px">
+                Secure Score measures your security posture (0–100) based on
+                actions taken. After completing everything in this guide, you
+                should aim for 70+. Check it at security.microsoft.com → Secure
+                Score.
+              </div>
+              <div class="score-bar-wrap">
+                <div class="score-label">
+                  <span>Current (estimated — no config)</span
+                  ><span>~25/100</span>
+                </div>
+                <div class="score-bar">
+                  <div
+                    class="score-fill"
+                    style="
+                      width: 25%;
+                      background: var(--color-background-danger);
+                    "
+                  ></div>
+                </div>
+              </div>
+              <div class="score-bar-wrap">
+                <div class="score-label">
+                  <span>After CA + Intune + Defender</span><span>~65/100</span>
+                </div>
+                <div class="score-bar">
+                  <div
+                    class="score-fill"
+                    style="
+                      width: 65%;
+                      background: var(--color-background-warning);
+                    "
+                  ></div>
+                </div>
+              </div>
+              <div class="score-bar-wrap">
+                <div class="score-label">
+                  <span>After all recommendations</span><span>~78/100</span>
+                </div>
+                <div class="score-bar">
+                  <div
+                    class="score-fill"
+                    style="
+                      width: 78%;
+                      background: var(--color-background-success);
+                    "
+                  ></div>
+                </div>
+              </div>
+              <div
+                style="
+                  font-size: 12px;
+                  color: var(--color-text-secondary);
+                  margin-top: 8px;
+                "
+              >
+                Review Secure Score improvement actions weekly — it shows
+                exactly what to do next, ranked by impact.
+              </div>
+            </div>
+          </div>
+
+          <div class="rec-card" onclick="toggleRec(this)">
+            <div class="rc-head">
+              <div class="rc-pri pri-low"></div>
+              <span class="rc-title"
+                >Sensitivity labels (Microsoft Purview)</span
+              ><span class="rc-tag b-inc">Included</span
+              ><span class="rc-chevron">▾</span>
+            </div>
+            <div class="rc-body">
+              <div class="callout c-info" style="margin-bottom: 8px">
+                Label files and emails as Confidential, Internal, or Public.
+                Labels apply encryption, header/footer watermarks, and prevent
+                forwarding of sensitive emails. Visible to users — builds
+                security awareness.
+              </div>
+              <div class="row">
+                <div class="rl">
+                  <div class="rn">Suggested labels for Eldib & Co</div>
+                  <div class="rd">
+                    Public → Internal → Confidential → Highly Confidential
+                  </div>
+                </div>
+                <span class="rv v-ne">4 labels</span>
+              </div>
+              <div class="row">
+                <div class="rl">
+                  <div class="rn">Auto-labeling</div>
+                  <div class="rd">
+                    Automatically apply Confidential label to emails/files
+                    containing sensitive data patterns
+                  </div>
+                </div>
+                <span class="rv v-in">Configure</span>
+              </div>
+              <button
+                style="margin-top: 10px; font-size: 12px"
+                onclick="
+                  sendPrompt(
+                    'Help me create sensitivity labels for Eldib & Co in Microsoft Purview ↗',
+                  )
+                "
+              >
+                Design label schema ↗
+              </button>
+            </div>
+          </div>
+
+          <div class="rec-card" onclick="toggleRec(this)">
+            <div class="rc-head">
+              <div class="rc-pri pri-low"></div>
+              <span class="rc-title">Audit log & alert policies</span
+              ><span class="rc-tag b-inc">Included</span
+              ><span class="rc-chevron">▾</span>
+            </div>
+            <div class="rc-body">
+              <div class="callout c-ok" style="margin-bottom: 8px">
+                Unified audit log records every admin action, sign-in, file
+                access, mailbox operation, and policy change across your M365
+                tenant. Essential for incident response and your SOC work.
+              </div>
+              <div class="row">
+                <div class="rl">
+                  <div class="rn">Enable audit log (if not already on)</div>
+                  <div class="rp">
+                    compliance.microsoft.com → Audit → Start recording
+                  </div>
+                </div>
+                <span class="rv v-en">Enabled</span>
+              </div>
+              <div class="row">
+                <div class="rl">
+                  <div class="rn">Alert: Mass file download</div>
+                  <div class="rd">
+                    Alert when a user downloads more than 50 files from
+                    SharePoint in a short window
+                  </div>
+                </div>
+                <span class="rv v-in">Create alert</span>
+              </div>
+              <div class="row">
+                <div class="rl">
+                  <div class="rn">
+                    Alert: External sharing of sensitive files
+                  </div>
+                </div>
+                <span class="rv v-in">Create alert</span>
+              </div>
+              <div class="row">
+                <div class="rl">
+                  <div class="rn">Alert: Admin role granted to a user</div>
+                </div>
+                <span class="rv v-in">Create alert</span>
+              </div>
+              <div class="row">
+                <div class="rl">
+                  <div class="rn">Alert: Break-glass account sign-in</div>
+                </div>
+                <span class="rv v-in">Create alert → immediate email</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-soc" style="display: none">
+        <div class="callout c-info">
+          <strong>For your SOC interest:</strong> M365 Business Premium gives
+          you a lightweight but real SOC capability through the Microsoft
+          Defender portal. Here's your daily/weekly monitoring routine and what
+          to watch for.
+        </div>
+
+        <div class="section">
+          <div class="sec-title">Your primary monitoring portal</div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Microsoft Defender portal</div>
+              <div class="rd">
+                security.microsoft.com — your single pane of glass for
+                incidents, alerts, devices, email threats, and identity
+              </div>
+            </div>
+            <span class="rv v-ne">security.microsoft.com</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Entra ID Sign-in logs</div>
+              <div class="rd">
+                Every sign-in, CA policy result, MFA status — your identity
+                monitoring feed
+              </div>
+              <div class="rp">
+                entra.microsoft.com → Monitoring → Sign-in logs
+              </div>
+            </div>
+            <span class="rv v-ne">Daily review</span>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="sec-title">SOC monitoring checklist</div>
+          <div class="soc-grid">
+            <div class="soc-card">
+              <div class="soc-title">Daily (5-10 min)</div>
+              <div class="soc-row">
+                <div class="dot dot-r"></div>
+                <span>New incidents in Defender portal</span>
+              </div>
+              <div class="soc-row">
+                <div class="dot dot-r"></div>
+                <span>Failed MFA spikes in sign-in logs</span>
+              </div>
+              <div class="soc-row">
+                <div class="dot dot-r"></div>
+                <span>Blocked email threats summary</span>
+              </div>
+              <div class="soc-row">
+                <div class="dot dot-a"></div>
+                <span>Devices with active alerts</span>
+              </div>
+              <div class="soc-row">
+                <div class="dot dot-a"></div>
+                <span>Any new noncompliant devices</span>
+              </div>
+            </div>
+            <div class="soc-card">
+              <div class="soc-title">Weekly (30 min)</div>
+              <div class="soc-row">
+                <div class="dot dot-a"></div>
+                <span>Secure Score changes — review new actions</span>
+              </div>
+              <div class="soc-row">
+                <div class="dot dot-a"></div>
+                <span>Vulnerability management — top findings</span>
+              </div>
+              <div class="soc-row">
+                <div class="dot dot-a"></div>
+                <span>ASR rule audit hits — any false positives?</span>
+              </div>
+              <div class="soc-row">
+                <div class="dot dot-a"></div>
+                <span>Email threat protection report</span>
+              </div>
+              <div class="soc-row">
+                <div class="dot dot-g"></div>
+                <span>CA policy report-only results</span>
+              </div>
+            </div>
+            <div class="soc-card">
+              <div class="soc-title">Red flags to investigate immediately</div>
+              <div class="soc-row">
+                <div class="dot dot-r"></div>
+                <span
+                  >Sign-in from impossible travel (Cairo + London same
+                  hour)</span
+                >
+              </div>
+              <div class="soc-row">
+                <div class="dot dot-r"></div>
+                <span>Mass file deletion or download alert</span>
+              </div>
+              <div class="soc-row">
+                <div class="dot dot-r"></div>
+                <span>Break-glass account used</span>
+              </div>
+              <div class="soc-row">
+                <div class="dot dot-r"></div>
+                <span>Lateral movement alert (PSExec, WMI)</span>
+              </div>
+              <div class="soc-row">
+                <div class="dot dot-r"></div>
+                <span>LSASS credential dump attempt</span>
+              </div>
+            </div>
+            <div class="soc-card">
+              <div class="soc-title">Key Defender portal dashboards</div>
+              <div class="soc-row">
+                <div class="dot dot-g"></div>
+                <span>Incidents & alerts → Active incidents</span>
+              </div>
+              <div class="soc-row">
+                <div class="dot dot-g"></div>
+                <span>Endpoints → Vulnerability management</span>
+              </div>
+              <div class="soc-row">
+                <div class="dot dot-g"></div>
+                <span>Email → Threat protection status report</span>
+              </div>
+              <div class="soc-row">
+                <div class="dot dot-g"></div>
+                <span>Identity → Risky sign-ins (needs P2)</span>
+              </div>
+              <div class="soc-row">
+                <div class="dot dot-g"></div>
+                <span>Reports → Attack surface reduction</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="sec-title">SOC upgrade path (when you are ready)</div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Entra ID P2 (upgrade from P1)</div>
+              <div class="rd">
+                Unlocks: Identity Protection risk-based CA policies, Privileged
+                Identity Management (PIM), Access Reviews. This is the biggest
+                single SOC upgrade available to you.
+              </div>
+            </div>
+            <span class="rv v-wa">Upgrade P1 → P2</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Microsoft Sentinel (SIEM)</div>
+              <div class="rd">
+                Connect your M365 Defender data to Sentinel for full SIEM
+                capability — KQL queries, custom detection rules, automated
+                playbooks. Perfect for your SOC master's work.
+              </div>
+            </div>
+            <span class="rv v-wa">Paid add-on</span>
+          </div>
+          <div class="row">
+            <div class="rl">
+              <div class="rn">Microsoft Defender for Cloud Apps (full)</div>
+              <div class="rd">
+                Full MCAS for real-time session controls on any app, not just
+                O365. Shadow IT discovery — see what cloud apps employees are
+                using.
+              </div>
+            </div>
+            <span class="rv v-wa">Needs E5 or add-on</span>
+          </div>
+          <button
+            style="margin-top: 10px; font-size: 12px"
+            onclick="
+              sendPrompt(
+                'Tell me how to set up Microsoft Sentinel connected to M365 Defender for Eldib & Co ↗',
+              )
+            "
+          >
+            Plan Sentinel integration ↗
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function T(n, b) {
+        ["ngp", "asr", "fw", "edr", "email", "rec", "soc"].forEach(
+          (t) => (document.getElementById("tab-" + t).style.display = "none"),
+        );
+        document
+          .querySelectorAll(".tab")
+          .forEach((t) => t.classList.remove("active"));
+        document.getElementById("tab-" + n).style.display = "block";
+        b.classList.add("active");
+      }
+      function toggleRec(c) {
+        c.classList.toggle("open");
+        event.stopPropagation();
+      }
+    </script>
+  </body>
+</html>
+<h2 class="sr-only">
+  Eldib & Co — Microsoft Defender for Business policies and additional security
+  recommendations
+</h2>
